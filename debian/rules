@@ -52,6 +52,8 @@ override_dh_auto_configure: genplatformdef_target
 		echo "-opensource"; \
 		echo "-confirm-license"; \
 		echo "-embedded"; \
+		echo "-qt-mouse-linuxinput"; \
+		echo "-qt-kbd-linuxinput"; \
 		echo "-platform qws/linux-debian-$(DEB_HOST_ARCH)"; \
 		echo "-xplatform qws/linux-debian-$(DEB_HOST_ARCH)"; \
 		echo "-dbus"; \
@@ -82,6 +84,7 @@ override_dh_auto_configure: genplatformdef_target
 	@if [ ! -f build/.qtmoko-configured ] || [ ! -f build/Makefile ]; then \
 		cd build && ../source/configure \
 			-opensource -confirm-license -embedded \
+			-qt-mouse-linuxinput -qt-kbd-linuxinput \
 			-platform qws/linux-debian-$(DEB_HOST_ARCH) \
 			-xplatform qws/linux-debian-$(DEB_HOST_ARCH) \
 			-dbus \
