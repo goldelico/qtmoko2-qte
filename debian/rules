@@ -59,7 +59,7 @@ override_dh_auto_configure: genplatformdef_target
 		echo "-dbus"; \
 		echo "-openssl-linked"; \
 		echo "-force-pkg-config"; \
-		echo "-prefix /opt/qt-embedded"; \
+		echo "-prefix /opt/letux-qt4-embedded"; \
 		echo "-no-rpath"; \
 		echo "-plugin-sql-sqlite"; \
 		echo "-svg"; \
@@ -90,7 +90,7 @@ override_dh_auto_configure: genplatformdef_target
 			-dbus \
 			-openssl-linked \
 			-force-pkg-config \
-			-prefix /opt/qt-embedded \
+			-prefix /opt/letux-qt4-embedded \
 			-no-rpath \
 			-plugin-sql-sqlite \
 			-svg \
@@ -114,11 +114,11 @@ override_dh_auto_test:
 
 override_dh_auto_install:
 	dh_auto_install --builddirectory=build -- INSTALL_ROOT=$(CURDIR)/debian/tmp
-	find debian/tmp/opt/qt-embedded/lib -name '*.la' -delete
+	find debian/tmp/opt/letux-qt4-embedded/lib -name '*.la' -delete
 
 override_dh_shlibdeps:
 	# make sure dpkg-shlibdeps can find the qt libraries when its looking
-	dh_shlibdeps -l/opt/qt-embedded/lib
+	dh_shlibdeps -l/opt/letux-qt4-embedded/lib
 
 override_dh_strip:
 	# dont strip until we figure out how to install qt-tools (qmake, moc, lrelease) built for the target system

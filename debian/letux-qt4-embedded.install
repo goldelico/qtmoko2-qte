@@ -1,0 +1,6 @@
+opt/letux-qt4-embedded/lib/*.so.*
+opt/letux-qt4-embedded/lib/fonts/*
+opt/letux-qt4-embedded/plugins/*
+opt/letux-qt4-embedded/imports/*
+opt/letux-qt4-embedded/translations/*
+debian/letux-qt4-embedded.conf etc/ld.so.conf.d/

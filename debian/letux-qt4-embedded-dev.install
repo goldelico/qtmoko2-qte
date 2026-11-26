@@ -1,0 +1,9 @@
+opt/letux-qt4-embedded/bin/*
+opt/letux-qt4-embedded/include/*
+opt/letux-qt4-embedded/mkspecs/*
+opt/letux-qt4-embedded/lib/*.so
+opt/letux-qt4-embedded/lib/*.prl
+opt/letux-qt4-embedded/lib/*.a
+opt/letux-qt4-embedded/lib/pkgconfig/*
+opt/letux-qt4-embedded/phrasebooks/*
+opt/letux-qt4-embedded/q3porting.xml

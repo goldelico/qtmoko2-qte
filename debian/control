@@ -1,4 +1,4 @@
-Source: qtmoko-qt-embedded
+Source: letux-qt4-embedded
 Priority: optional
 Maintainer: H. Nikolaus Schaller <hns@goldelico.com>
 Build-Depends:
@@ -18,18 +18,18 @@ Homepage: http://projects.goldelico.com/p/qtmoko2-qte/
 #Vcs-Git: git://anonscm.debian.org/collab-maint/qt-embedded.git
 #Vcs-Browser: http://anonscm.debian.org/?p=collab-maint/qt-embedded.git;a=summary
 
-Package: qtmoko-qt-embedded
+Package: letux-qt4-embedded
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}
-Description: Qt 4 Embedded runtime for QtMoko
- Qt 4.8.7 libraries, plugins and runtime resources for QtMoko.
+Description: Qt 4 Embedded runtime for Letux OS
+ Qt 4.8.7 libraries, plugins and runtime resources for embedded Linux.
  This build uses Qt for Embedded Linux (QWS) and does not require
  an X11 server.
 
-Package: qtmoko-qt-embedded-dev
+Package: letux-qt4-embedded-dev
 Section: libdevel
 Architecture: any
-Depends: qtmoko-qt-embedded (= ${binary:Version}), ${misc:Depends}
-Description: Development files for QtMoko's Qt 4 Embedded
+Depends: letux-qt4-embedded (= ${binary:Version}), ${misc:Depends}
+Description: Development files for Letux Qt 4 Embedded
  Headers, qmake, development tools, mkspecs and linker files
- for building applications against QtMoko's Qt 4 Embedded.
+ for building applications against Letux Qt 4 Embedded.
