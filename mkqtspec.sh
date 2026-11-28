@@ -31,7 +31,7 @@ write_if_changed()
     fi
 }
 
-copy_if_changed source/mkspecs/linux-arm-gnueabi-g++/qplatformdefs.h \
+copy_if_changed source/mkspecs/linux-g++/qplatformdefs.h \
     source/mkspecs/linux-debian-$DEB_HOST_ARCH/qplatformdefs.h
 
 write_if_changed source/mkspecs/linux-debian-$DEB_HOST_ARCH/qmake.conf << EOF
