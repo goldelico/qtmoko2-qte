@@ -194,7 +194,9 @@ Q_INLINE_TEMPLATE bool QBasicAtomicPointer<T>::testAndSetOrdered(T *expectedValu
 {
     union { T * volatile * typed; void * volatile * voidp; } pointer;
     pointer.typed = &_q_value;
-    return QBasicAtomicPointer_testAndSetOrdered(pointer.voidp, expectedValue, newValue);
+    return QBasicAtomicPointer_testAndSetOrdered(pointer.voidp,
+        const_cast<void *>(static_cast<const void *>(expectedValue)),
+        const_cast<void *>(static_cast<const void *>(newValue)));
 }
 
 template <typename T>
@@ -223,7 +225,8 @@ Q_INLINE_TEMPLATE T *QBasicAtomicPointer<T>::fetchAndStoreOrdered(T *newValue)
     union { T * volatile * typed; void * volatile * voidp; } pointer;
     union { T *typed; void *voidp; } returnValue;
     pointer.typed = &_q_value;
-    returnValue.voidp = QBasicAtomicPointer_fetchAndStoreOrdered(pointer.voidp, newValue);
+    returnValue.voidp = QBasicAtomicPointer_fetchAndStoreOrdered(pointer.voidp,
+        const_cast<void *>(static_cast<const void *>(newValue)));
     return returnValue.typed;
 }
 
