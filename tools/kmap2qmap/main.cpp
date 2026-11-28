@@ -385,7 +385,7 @@ static const int symbol_synonyms_size = sizeof(symbol_synonyms)/sizeof(symbol_sy
 
 // makes the generated array in --header mode a bit more human readable
 QT_BEGIN_NAMESPACE
-static bool operator<(const QWSKeyboard::Mapping &m1, const QWSKeyboard::Mapping &m2)
+static bool mappingLessThan(const QWSKeyboard::Mapping &m1, const QWSKeyboard::Mapping &m2)
 {
     return m1.keycode != m2.keycode ? m1.keycode < m2.keycode : m1.modifiers < m2.modifiers;
 }
@@ -776,7 +776,7 @@ bool KeymapParser::parseKmap(QFile *f)
             }
         }
     }
-    qSort(m_keymap);
+    qSort(m_keymap.begin(), m_keymap.end(), mappingLessThan);
     return !m_keymap.isEmpty();
 }
 
